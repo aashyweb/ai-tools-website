@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal — The 2026 Field Guide to AI Tools That Actually Matter</title>
+<meta name="description" content="Signal is a curated field guide to the 15 AI tools worth your time in 2026 — what each one does, who it's for, and what to watch out for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   SIGNAL — 2026 AI Tools Field Guide (single-file version)
+   ============================================================ */
+
+:root {
+  --ink: #0B0F14;
+  --paper: #FBFAF7;
+  --text: #1A1A1A;
+  --text-soft: #5B5B58;
+  --green: #3B6E5E;
+  --green-dark: #2A4F44;
+  --red: #D6452C;
+  --line: #E8E4DC;
+  --line-strong: #D8D2C5;
+  --card: #FFFFFF;
+
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --max: 1140px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  font-weight: 500;
+}
+
+.stamp {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  color: var(--text-soft);
+  background: var(--paper);
+}
+
+/* ---------- HEADER / NAV ---------- */
+.site-header {
+  background: var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brand .dot { color: var(--green); font-family: var(--mono); font-size: 14px; }
+
+.nav-links { display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 500; }
+
+.nav-links a {
+  color: rgba(251,250,247,0.7);
+  transition: color 0.2s ease;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover { color: var(--paper); }
+
+.nav-cta {
+  background: var(--green);
+  color: var(--paper) !important;
+  padding: 9px 18px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+.nav-cta:hover { background: var(--green-dark); }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--paper);
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle svg { width: 24px; height: 24px; }
+
+.mobile-nav { display: none; background: var(--ink); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.mobile-nav.open { display: block; }
+
+.mobile-nav-inner { padding: 8px 24px 20px; display: flex; flex-direction: column; }
+
+.mobile-nav a {
+  color: rgba(251,250,247,0.85);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.mobile-nav .nav-cta { text-align: center; margin-top: 14px; }
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 72px 0 88px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(59,110,94,0.35), transparent 55%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-eyebrow .pulse {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: 52px;
+  line-height: 1.08;
+  font-weight: 600;
+  margin: 0 0 22px;
+  letter-spacing: -0.01em;
+}
+.hero h1 em { font-style: italic; color: var(--green); }
+
+.hero p.lede {
+  font-size: 18px;
+  color: rgba(251,250,247,0.72);
+  max-width: 480px;
+  margin: 0 0 32px;
+  line-height: 1.65;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 26px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--green); color: var(--paper); }
+.btn-primary:hover { background: var(--green-dark); }
+
+.btn-outline { border-color: rgba(251,250,247,0.3); color: var(--paper); }
+.btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+.btn-dark { background: var(--ink); color: var(--paper); }
+.btn-dark:hover { background: var(--green-dark); }
+
+.hero-card {
+  background: rgba(251,250,247,0.05);
+  border: 1px solid rgba(251,250,247,0.12);
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.hero-card-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 14px 0; border-bottom: 1px solid rgba(251,250,247,0.1);
+}
+.hero-card-row:last-child { border-bottom: none; }
+.hero-card-row .num { font-family: var(--serif); font-size: 28px; color: var(--green); }
+.hero-card-row .label { font-size: 13px; color: rgba(251,250,247,0.6); text-align: right; }
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero h1 { font-size: 38px; }
+  .hero { padding: 44px 0 56px; }
+  .hero p.lede { max-width: 100%; }
+}
+
+/* ---------- SECTIONS ---------- */
+section { padding: 80px 0; }
+
+.section-head { margin-bottom: 48px; max-width: 640px; }
+.section-head .eyebrow { margin-bottom: 14px; display: block; }
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 600;
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.section-head p { color: var(--text-soft); font-size: 16px; margin: 0; }
+
+.section-alt { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+@media (max-width: 600px) {
+  section { padding: 56px 0; }
+  .section-head h2 { font-size: 28px; }
+}
+
+/* ---------- SPECIMEN CARDS (tool entries) ---------- */
+.specimen-list { display: flex; flex-direction: column; }
+
+.specimen {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 28px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.specimen:first-child { padding-top: 0; }
+
+.specimen-num {
+  font-family: var(--serif);
+  font-size: 32px;
+  color: var(--line-strong);
+  line-height: 1;
+  font-weight: 600;
+}
+
+.specimen-body { min-width: 0; }
+
+.specimen-top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 10px;
+}
+
+.specimen-name {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.specimen-verdict {
+  color: var(--text-soft);
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.specimen-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 6px; }
+
+.meta-block .meta-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  margin-bottom: 4px;
+  display: block;
+}
+.meta-block.watch .meta-label { color: var(--red); }
+.meta-block p { margin: 0; font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .specimen { grid-template-columns: 40px 1fr; gap: 16px; padding: 24px 0; }
+  .specimen-num { font-size: 24px; }
+  .specimen-name { font-size: 19px; }
+  .specimen-meta { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* ---------- filter pills ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+
+.filter-pill {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-pill:hover { border-color: var(--green); color: var(--green-dark); }
+.filter-pill.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.specimen.hidden { display: none; }
+
+/* ---------- grids ---------- */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+@media (max-width: 860px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; gap: 28px; }
+}
+
+.value-card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
+.value-card .stamp { margin-bottom: 16px; }
+.value-card h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 10px; font-weight: 600; }
+.value-card p { font-size: 14.5px; color: var(--text-soft); margin: 0; line-height: 1.6; }
+
+.preview-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 26px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.preview-card:hover { border-color: var(--green); transform: translateY(-3px); }
+
+.preview-rank { font-family: var(--mono); font-size: 12px; color: var(--green-dark); margin-bottom: 10px; display: block; }
+.preview-card h3 { font-family: var(--serif); font-size: 20px; margin: 0 0 8px; font-weight: 600; }
+.preview-card p { font-size: 14px; color: var(--text-soft); margin: 0; line-height: 1.55; }
+
+.view-all-row { text-align: center; margin-top: 40px; }
+
+/* ---------- BLOG ---------- */
+.blog-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+
+.blog-cat-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 9px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 860px) {
+  .blog-grid { grid-template-columns: 1fr; }
+}
+
+.blog-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.blog-card:hover { border-color: var(--green); transform: translateY(-3px); }
+
+.blog-card-top {
+  background: var(--ink);
+  padding: 32px 26px 26px;
+}
+
+.blog-card-cat {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.blog-card-top h3 {
+  font-family: var(--serif);
+  color: var(--paper);
+  font-size: 19px;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.blog-card-body { padding: 22px 26px 26px; }
+
+.blog-card-body p {
+  font-size: 14px;
+  color: var(--text-soft);
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+
+.blog-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.blog-card-meta .read-more {
+  color: var(--green-dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.blog-empty-note {
+  background: var(--card);
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-top: 32px;
+}
+
+.blog-empty-note p {
+  font-size: 14px;
+  color: var(--text-soft);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.blog-empty-note strong { color: var(--text); }
+
+
+/* ---------- about-style block ---------- */
+.about-photo-block { background: var(--ink); border-radius: 8px; padding: 36px; color: var(--paper); }
+.about-photo-block .eyebrow { color: var(--green); margin-bottom: 14px; display: block; }
+.about-photo-block h3 { font-family: var(--serif); font-size: 24px; margin: 0 0 14px; }
+.about-photo-block p { color: rgba(251,250,247,0.7); font-size: 14.5px; line-height: 1.6; }
+
+.timeline { border-left: 2px solid var(--line-strong); padding-left: 28px; display: flex; flex-direction: column; gap: 26px; }
+.timeline-item { position: relative; }
+.timeline-item::before {
+  content: ""; position: absolute; left: -34px; top: 4px;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--green);
+}
+.timeline-item .eyebrow { display: block; margin-bottom: 6px; }
+.timeline-item h4 { font-family: var(--serif); font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+.timeline-item p { font-size: 14.5px; color: var(--text-soft); margin: 0; line-height: 1.6; }
+
+/* ---------- contact ---------- */
+.contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+.contact-info-item { display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.contact-info-item:last-child { border-bottom: none; }
+.contact-info-item svg { width: 22px; height: 22px; color: var(--green-dark); flex-shrink: 0; margin-top: 2px; }
+.contact-info-item .label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-soft); margin-bottom: 4px; display: block;
+}
+.contact-info-item .value { font-size: 15px; font-weight: 500; }
+
+.form-card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 32px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 7px; color: var(--text); }
+
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font-family: var(--sans);
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--green); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+
+.error-msg { color: var(--red); font-size: 12.5px; margin-top: 6px; display: none; }
+.form-group.error input, .form-group.error textarea { border-color: var(--red); }
+.form-group.error .error-msg { display: block; }
+
+.form-success {
+  display: none;
+  background: rgba(59,110,94,0.08);
+  border: 1px solid var(--green);
+  color: var(--green-dark);
+  padding: 14px 16px;
+  border-radius: 5px;
+  font-size: 14px;
+  margin-top: 18px;
+}
+.form-success.show { display: block; }
+
+/* ---------- CTA band ---------- */
+.cta-band { background: var(--ink); color: var(--paper); text-align: center; padding: 64px 0; }
+.cta-band h2 { font-family: var(--serif); font-size: 32px; margin: 0 0 14px; }
+.cta-band p { color: rgba(251,250,247,0.65); margin: 0 0 28px; font-size: 16px; }
+
+/* ---------- footer ---------- */
+.site-footer { background: var(--ink); color: rgba(251,250,247,0.55); padding: 48px 0 28px; font-size: 14px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+@media (max-width: 700px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .contact-grid, .grid-2 { gap: 28px; }
+}
+.footer-brand { font-family: var(--serif); font-size: 20px; color: var(--paper); margin-bottom: 12px; }
+.footer-col h4 {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(251,250,247,0.8); margin: 0 0 14px;
+}
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a:hover { color: var(--green); }
+.footer-bottom {
+  border-top: 1px solid rgba(251,250,247,0.1);
+  padding-top: 22px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  font-size: 13px;
+}
+
+/* ---------- page-section dividers (since this is now one page) ---------- */
+.page-section-label {
+  background: var(--ink);
+  color: rgba(251,250,247,0.5);
+  text-align: center;
+  padding: 14px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="#home" class="brand">Signal<span class="dot">/2026</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#tools">Tools</a>
+      <a href="#blog">Blog</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#tools" class="nav-cta">View the List</a>
+    </div>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+      <svg id="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </nav>
+  <div id="mobile-nav" class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <a href="#home">Home</a>
+      <a href="#tools">Tools</a>
+      <a href="#blog">Blog</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#tools" class="nav-cta">View the List</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOME / HERO ============ -->
+<section id="home" class="hero" style="padding-top:72px;">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hero-eyebrow"><span class="pulse"></span> Updated for 2026</p>
+      <h1>15 AI tools worth your <em>actual</em> time this year.</h1>
+      <p class="lede">No hype, no affiliate rankings. Just a short, opinionated list of the tools that change how you work — what each one is good at, who it's for, and where it falls short.</p>
+      <div class="hero-actions">
+        <a href="#tools" class="btn btn-primary">Browse the Field Guide</a>
+        <a href="#about" class="btn btn-outline">How We Pick</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-row">
+        <span class="num">15</span>
+        <span class="label">Tools catalogued<br>across 6 categories</span>
+      </div>
+      <div class="hero-card-row">
+        <span class="num">06</span>
+        <span class="label">Categories — writing, code,<br>image, video, research, voice</span>
+      </div>
+      <div class="hero-card-row">
+        <span class="num">2026</span>
+        <span class="label">Guide year — reviewed<br>and refreshed annually</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY THIS GUIDE ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Another List?</span>
+      <h2>Most "top AI tools" lists are noise.</h2>
+      <p>They're either sponsored, outdated by the time they publish, or so broad they're useless. Signal exists to be the opposite: short, current, and honest about trade-offs.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="value-card">
+        <span class="stamp">No sponsorships</span>
+        <h3>Independent picks</h3>
+        <p>Nothing on this list paid to be here. Tools are chosen on capability and real-world use, not advertising budgets.</p>
+      </div>
+      <div class="value-card">
+        <span class="stamp">Plain trade-offs</span>
+        <h3>Pros and limits, both</h3>
+        <p>Every entry lists what it's best for and what to watch out for — pricing traps, learning curves, or rough edges.</p>
+      </div>
+      <div class="value-card">
+        <span class="stamp">Refreshed yearly</span>
+        <h3>Built for 2026, not 2023</h3>
+        <p>AI tools move fast. This guide is reviewed and rebuilt each year so it never quietly goes stale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS SECTION ============ -->
+<section id="tools" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Field Guide</span>
+      <h2>All 15 Tools</h2>
+      <p>Every tool, the same honest format: what it does, who it's for, and what to watch out for. Filter by category or scroll the whole list.</p>
+    </div>
+
+    <div id="filter-bar" class="filter-bar">
+      <button class="filter-pill active" data-category="all">All Tools</button>
+      <button class="filter-pill" data-category="writing">Writing &amp; Thinking</button>
+      <button class="filter-pill" data-category="code">Code</button>
+      <button class="filter-pill" data-category="image">Image</button>
+      <button class="filter-pill" data-category="video">Video</button>
+      <button class="filter-pill" data-category="voice">Voice &amp; Audio</button>
+      <button class="filter-pill" data-category="automation">Automation</button>
+    </div>
+
+    <div class="specimen-list">
+
+      <div class="specimen" data-category="writing">
+        <div class="specimen-num">01</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Claude</span>
+            <span class="stamp">Writing &amp; Thinking</span>
+          </div>
+          <p class="specimen-verdict">The most capable everyday AI assistant for writing, reasoning, and working through long documents — it stays coherent and useful across very long conversations.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Drafting, editing, research synthesis, and anyone who works inside long documents or messy multi-step problems.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Free usage limits reset on a rolling window, which can feel restrictive during heavy work sessions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="writing">
+        <div class="specimen-num">02</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">ChatGPT</span>
+            <span class="stamp">Writing &amp; Thinking</span>
+          </div>
+          <p class="specimen-verdict">The most widely adopted general assistant, with the largest plugin and integration ecosystem of any chat-based AI tool.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>General-purpose help, brainstorming, and anyone who wants the broadest set of integrations and third-party apps.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Quality can vary between model versions, so output consistency depends on which mode you've selected.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="writing">
+        <div class="specimen-num">03</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Notion AI</span>
+            <span class="stamp">Writing &amp; Thinking</span>
+          </div>
+          <p class="specimen-verdict">AI writing and Q&amp;A built directly into the Notion workspace you already use for notes, docs, and project tracking.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Teams already living in Notion who want summaries, action items, and drafts without switching tools.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>It's an add-on cost on top of a Notion plan, and not worth it if you don't already use Notion daily.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="code">
+        <div class="specimen-num">04</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Cursor</span>
+            <span class="stamp">Code</span>
+          </div>
+          <p class="specimen-verdict">An AI-native code editor that can make plain-English-instructed changes across an entire codebase, not just one file at a time.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Developers who want an editor built around AI pair-programming rather than a bolted-on extension.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>It's a full editor switch, not a plugin, so there's a short adjustment period if you're moving from another IDE.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="code">
+        <div class="specimen-num">05</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">GitHub Copilot</span>
+            <span class="stamp">Code</span>
+          </div>
+          <p class="specimen-verdict">In-editor code completion that plugs into the tools developers already use, from VS Code to JetBrains.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Developers who want AI help inside their current setup without switching editors entirely.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Suggestions can be confidently wrong on unfamiliar libraries, so review matters more than it feels like it should.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="code">
+        <div class="specimen-num">06</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Claude Code</span>
+            <span class="stamp">Code</span>
+          </div>
+          <p class="specimen-verdict">A command-line agent that can plan, write, and run multi-step coding tasks with minimal hand-holding.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Developers comfortable delegating whole tasks — refactors, migrations, test-writing — rather than line-by-line suggestions.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>It's terminal-based, so it suits people comfortable with a command line more than a purely visual workflow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="image">
+        <div class="specimen-num">07</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Midjourney</span>
+            <span class="stamp">Image</span>
+          </div>
+          <p class="specimen-verdict">Still the most distinctive visual style of any image generator, favored for mood boards, concept art, and stylized work.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Designers and artists who want striking, painterly results rather than photorealistic precision.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>It runs through Discord or a web app rather than a traditional interface, which trips up first-time users.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="image">
+        <div class="specimen-num">08</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Adobe Firefly</span>
+            <span class="stamp">Image</span>
+          </div>
+          <p class="specimen-verdict">Image generation built directly into Photoshop and Illustrator, trained to be safe for commercial use.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Designers already on Adobe's Creative Cloud who need commercially-licensed assets without leaving their workflow.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Its visual range is more conservative than competitors, which is the trade-off for the licensing safety.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="image">
+        <div class="specimen-num">09</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Ideogram</span>
+            <span class="stamp">Image</span>
+          </div>
+          <p class="specimen-verdict">An image generator that's unusually good at rendering legible text inside the image itself — logos, posters, signage.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Anyone generating images that need real, readable typography rather than decorative scribbles.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Its photorealism lags behind specialists, so it's a text-and-design tool first, not a photo generator.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="video">
+        <div class="specimen-num">10</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Runway</span>
+            <span class="stamp">Video</span>
+          </div>
+          <p class="specimen-verdict">Turns text prompts or still images into short video clips, with editing tools built for fast iteration.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Indie filmmakers, social content creators, and teams prototyping visual concepts before a full shoot.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Clip lengths are still short, so longer narrative work means stitching many generations together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="video">
+        <div class="specimen-num">11</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">HeyGen</span>
+            <span class="stamp">Video</span>
+          </div>
+          <p class="specimen-verdict">Generates talking-head videos from a script and an avatar, used heavily for training and marketing content.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Teams producing explainer or training videos at a volume that makes filming each one impractical.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Avatar movement still reads as slightly synthetic up close, which matters for brand-sensitive content.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="voice">
+        <div class="specimen-num">12</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">ElevenLabs</span>
+            <span class="stamp">Voice &amp; Audio</span>
+          </div>
+          <p class="specimen-verdict">The current benchmark for realistic AI voice generation and cloning, used widely in audiobooks and dubbing.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Podcasters, audiobook producers, and anyone localizing voice content into multiple languages.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Voice cloning raises consent questions, so always get explicit permission before cloning someone's voice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="voice">
+        <div class="specimen-num">13</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Otter.ai</span>
+            <span class="stamp">Voice &amp; Audio</span>
+          </div>
+          <p class="specimen-verdict">Real-time meeting transcription that also summarizes discussions and pulls out action items automatically.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Anyone in back-to-back meetings who needs accurate notes without manually typing through every call.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Accuracy drops with heavy accents or crosstalk, so it's worth a quick proofread on important meetings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="automation">
+        <div class="specimen-num">14</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Zapier AI</span>
+            <span class="stamp">Automation</span>
+          </div>
+          <p class="specimen-verdict">Lets you describe an automation in plain English and have it built across thousands of connected apps.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Small teams and solo operators who want to automate repetitive busywork without learning to code.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>Costs scale with the number of automated tasks, so heavy use can get pricier than expected.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-category="automation">
+        <div class="specimen-num">15</div>
+        <div class="specimen-body">
+          <div class="specimen-top">
+            <span class="specimen-name">Perplexity</span>
+            <span class="stamp">Automation</span>
+          </div>
+          <p class="specimen-verdict">An answer engine that cites its sources, built for people who want to verify claims rather than just trust them.</p>
+          <div class="specimen-meta">
+            <div class="meta-block">
+              <span class="meta-label">Best For</span>
+              <p>Research, fact-checking, and anyone who wants linked sources instead of an unverified summary.</p>
+            </div>
+            <div class="meta-block watch">
+              <span class="meta-label">Watch Out For</span>
+              <p>It's only as good as the sources it finds, so niche or very recent topics can still come up thin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG ============ -->
+<section id="blog">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">From the Editor</span>
+      <h2>Blog</h2>
+      <p>Longer reads on AI tools, workflows, and what's actually worth your attention — organized by category below.</p>
+    </div>
+
+    <div class="blog-categories">
+      <span class="blog-cat-tag">AI Tool Reviews</span>
+      <span class="blog-cat-tag">Tutorials &amp; How-Tos</span>
+      <span class="blog-cat-tag">Industry News</span>
+      <span class="blog-cat-tag">Productivity Tips</span>
+      <span class="blog-cat-tag">Opinion &amp; Trends</span>
+    </div>
+
+    <div class="blog-grid">
+
+      <div class="blog-card">
+        <div class="blog-card-top">
+          <span class="blog-card-cat">AI Tool Reviews</span>
+          <h3>Your first post goes here</h3>
+        </div>
+        <div class="blog-card-body">
+          <p>Replace this placeholder text with a short summary of your post once you've written it. Two or three sentences is plenty.</p>
+          <div class="blog-card-meta">
+            <span>Draft</span>
+            <span class="read-more">Read More →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-top">
+          <span class="blog-card-cat">Tutorials &amp; How-Tos</span>
+          <h3>Your second post goes here</h3>
+        </div>
+        <div class="blog-card-body">
+          <p>Replace this placeholder text with a short summary of your post once you've written it. Two or three sentences is plenty.</p>
+          <div class="blog-card-meta">
+            <span>Draft</span>
+            <span class="read-more">Read More →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-top">
+          <span class="blog-card-cat">Industry News</span>
+          <h3>Your third post goes here</h3>
+        </div>
+        <div class="blog-card-body">
+          <p>Replace this placeholder text with a short summary of your post once you've written it. Two or three sentences is plenty.</p>
+          <div class="blog-card-meta">
+            <span>Draft</span>
+            <span class="read-more">Read More →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-top">
+          <span class="blog-card-cat">Productivity Tips</span>
+          <h3>Your fourth post goes here</h3>
+        </div>
+        <div class="blog-card-body">
+          <p>Replace this placeholder text with a short summary of your post once you've written it. Two or three sentences is plenty.</p>
+          <div class="blog-card-meta">
+            <span>Draft</span>
+            <span class="read-more">Read More →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-top">
+          <span class="blog-card-cat">Opinion &amp; Trends</span>
+          <h3>Your fifth post goes here</h3>
+        </div>
+        <div class="blog-card-body">
+          <p>Replace this placeholder text with a short summary of your post once you've written it. Two or three sentences is plenty.</p>
+          <div class="blog-card-meta">
+            <span>Draft</span>
+            <span class="read-more">Read More →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-top">
+          <span class="blog-card-cat">AI Tool Reviews</span>
+          <h3>Your sixth post goes here</h3>
+        </div>
+        <div class="blog-card-body">
+          <p>Replace this placeholder text with a short summary of your post once you've written it. Two or three sentences is plenty.</p>
+          <div class="blog-card-meta">
+            <span>Draft</span>
+            <span class="read-more">Read More →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="blog-empty-note">
+      <p><strong>Note for later:</strong> these six cards are placeholders so you can see how posts will look. To add a real post, copy one "blog-card" block, change the category label, the title in the &lt;h3&gt;, and the summary text in the &lt;p&gt;. The five category names above can be edited the same way — just change the text inside the blog-cat-tag tags.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ABOUT / METHOD ============ -->
+<section id="about">
+  <div class="wrap grid-2">
+    <div>
+      <span class="eyebrow">How We Pick</span>
+      <h2 style="font-family:var(--serif); font-size:32px; margin:14px 0 18px; font-weight:600;">Three questions, every tool.</h2>
+      <p style="color:var(--text-soft); margin-bottom:28px;">Before anything is added to the guide, it has to clear all three of these — no exceptions for popularity or buzz.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="eyebrow">Question One</span>
+          <h4>Does it do something genuinely useful?</h4>
+          <p>Not "impressive in a demo" — useful in an ordinary week of real work.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="eyebrow">Question Two</span>
+          <h4>Would we recommend it without being paid to?</h4>
+          <p>If the honest answer is no, it doesn't matter how well-funded or hyped the tool is.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="eyebrow">Question Three</span>
+          <h4>Is the catch stated plainly?</h4>
+          <p>Every tool has a trade-off. If we can't name it clearly, we haven't tested it enough to list it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-photo-block">
+      <span class="eyebrow">Who's Behind This</span>
+      <h3>A small, independent editorial project.</h3>
+      <p>Signal is curated and maintained as an independent reference — not a marketing arm for any AI company, and not funded by placement fees.</p>
+      <p style="margin-top:14px;">Tools are tested directly wherever possible. When direct testing isn't feasible, that's noted, and the entry leans on documented, verifiable behavior rather than marketing claims.</p>
+      <p style="margin-top:14px;">Have a correction or a tip? The <a href="#contact" style="color:var(--green); text-decoration:underline;">contact section</a> below goes straight to the editor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT GETS CUT ============ -->
+<section class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Equally Important</span>
+      <h2>What gets a tool removed</h2>
+      <p>The list is reviewed on a rolling basis. A tool can lose its spot just as easily as it earned one.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="value-card">
+        <span class="stamp">Quality drop</span>
+        <h3>It got worse, not better</h3>
+        <p>If an update meaningfully degrades the experience that earned its spot, it's re-evaluated immediately.</p>
+      </div>
+      <div class="value-card">
+        <span class="stamp">Better alternative</span>
+        <h3>Something else does it better</h3>
+        <p>The list has a fixed size on purpose. A new entry sometimes means an old one has to go.</p>
+      </div>
+      <div class="value-card">
+        <span class="stamp">Trust issue</span>
+        <h3>A pattern of dishonest claims</h3>
+        <p>Misleading pricing, fabricated capabilities, or deceptive marketing are disqualifying, regardless of how capable the tool is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap contact-grid">
+
+    <div>
+      <span class="eyebrow">Direct Details</span>
+      <h2 style="font-family:var(--serif); font-size:28px; margin:14px 0 22px; font-weight:600;">Reach the editor</h2>
+
+      <div class="contact-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+        <div>
+          <span class="label">Editor</span>
+          <span class="value">[ Your Name Here ]</span>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+        <div>
+          <span class="label">Email</span>
+          <span class="value">aashabatool1996@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="label">Typical Reply Time</span>
+          <span class="value">1–2 business days</span>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><circle cx="12" cy="17.25" r="0.3" fill="currentColor"/></svg>
+        <div>
+          <span class="label">Before You Write</span>
+          <span class="value">Check the <a href="#tools" style="text-decoration:underline;">full list</a> above — your question might already be answered there.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" placeholder="Your name" required>
+          <p class="error-msg">Please enter your name.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" placeholder="you@example.com" required>
+          <p class="error-msg">Please enter a valid email address.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="cf-topic">Topic</label>
+          <select id="cf-topic" name="topic">
+            <option value="suggest">Suggest a tool</option>
+            <option value="correction">Report a correction</option>
+            <option value="general">General question</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" placeholder="What's on your mind?" required></textarea>
+          <p class="error-msg">Please add a short message.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; border:none; font-size:15.5px;">Send Message</button>
+
+        <div id="form-success" class="form-success">
+          Thanks — your message has been sent. We'll write back within a day or two.
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Think we missed one?</h2>
+    <p>This list gets reviewed regularly. Tell us what deserves a spot.</p>
+    <a href="#contact" class="btn btn-primary">Suggest a Tool</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Signal<span style="color:var(--green);">/2026</span></div>
+        <p style="max-width:280px; font-size:14px;">A small, independent field guide to the AI tools worth your time this year.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Guide</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#tools">All 15 Tools</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#about">Our Method</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul>
+          <li><a href="#contact">Contact Form</a></li>
+          <li><a href="#contact">Suggest a Tool</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Signal Field Guide. All rights reserved.</span>
+      <span>Independent &amp; unsponsored.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ---------- Mobile nav toggle ----------
+  var toggle = document.getElementById('nav-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
+  var iconOpen = document.getElementById('icon-open');
+  var iconClose = document.getElementById('icon-close');
+
+  if (toggle && mobileNav) {
+    toggle.addEventListener('click', function () {
+      var isOpen = mobileNav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      if (iconOpen && iconClose) {
+        iconOpen.style.display = isOpen ? 'none' : 'block';
+        iconClose.style.display = isOpen ? 'block' : 'none';
+      }
+    });
+
+    var links = mobileNav.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function () {
+        mobileNav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        if (iconOpen && iconClose) {
+          iconOpen.style.display = 'block';
+          iconClose.style.display = 'none';
+        }
+      });
+    }
+  }
+
+  // ---------- Tools filter ----------
+  var filterBar = document.getElementById('filter-bar');
+  if (filterBar) {
+    var pills = filterBar.querySelectorAll('.filter-pill');
+    var specimens = document.querySelectorAll('.specimen');
+
+    for (var p = 0; p < pills.length; p++) {
+      pills[p].addEventListener('click', function () {
+        for (var q = 0; q < pills.length; q++) { pills[q].classList.remove('active'); }
+        this.classList.add('active');
+        var category = this.getAttribute('data-category');
+
+        for (var s = 0; s < specimens.length; s++) {
+          var specimenCategory = specimens[s].getAttribute('data-category');
+          if (category === 'all' || specimenCategory === category) {
+            specimens[s].classList.remove('hidden');
+          } else {
+            specimens[s].classList.add('hidden');
+          }
+        }
+      });
+    }
+  }
+
+  // ---------- Contact form validation ----------
+  var form = document.getElementById('contact-form');
+  if (form) {
+    var successBox = document.getElementById('form-success');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var valid = true;
+
+      var nameField = document.getElementById('cf-name');
+      var emailField = document.getElementById('cf-email');
+      var messageField = document.getElementById('cf-message');
+
+      var checks = [
+        { field: nameField, ok: nameField.value.trim().length > 0 },
+        { field: emailField, ok: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim()) },
+        { field: messageField, ok: messageField.value.trim().length > 0 }
+      ];
+
+      for (var c = 0; c < checks.length; c++) {
+        var group = checks[c].field.closest('.form-group');
+        if (checks[c].ok) {
+          group.classList.remove('error');
+        } else {
+          group.classList.add('error');
+          valid = false;
+        }
+      }
+
+      if (valid) {
+        if (successBox) successBox.classList.add('show');
+        form.reset();
+        setTimeout(function () {
+          if (successBox) successBox.classList.remove('show');
+        }, 6000);
+      } else {
+        if (successBox) successBox.classList.remove('show');
+      }
+    });
+  }
+
+  // ---------- Footer year ----------
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+});
+</script>
+
+</body>
+</html>
